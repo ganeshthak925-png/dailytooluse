@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Dailytooluse - Free Online Tools</title>
+
+<meta name="description" content="Dailytooluse provides free online tools including age calculator, percentage calculator and word counter.">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f7fb;
+    color: #222;
+}
+
+header {
+    background: #1769ff;
+    color: white;
+    padding: 25px 15px;
+    text-align: center;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 30px;
+}
+
+header p {
+    margin-bottom: 0;
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+    padding: 20px;
+}
+
+.tools {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.tool {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px #ddd;
+}
+
+.tool h2 {
+    color: #1769ff;
+    font-size: 21px;
+}
+
+input, button, textarea {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    font-size: 16px;
+    border-radius: 6px;
+}
+
+input, textarea {
+    border: 1px solid #ccc;
+}
+
+button {
+    background: #1769ff;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #004bcc;
+}
+
+.result {
+    margin-top: 15px;
+    font-weight: bold;
+    color: #16803c;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    margin-top: 30px;
+    background: #222;
+    color: white;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Dailytooluse</h1>
+    <p>Free Online Tools for Everyday Use</p>
+</header>
+
+<div class="container">
+
+<h2>Our Free Online Tools</h2>
+
+<div class="tools">
+
+<!-- AGE CALCULATOR -->
+<div class="tool">
+    <h2>Age Calculator</h2>
+    <p>Calculate your age in years, months and days.</p>
+
+    <input type="date" id="birthDate">
+
+    <button onclick="calculateAge()">Calculate Age</button>
+
+    <div class="result" id="ageResult"></div>
+</div>
+
+<!-- PERCENTAGE CALCULATOR -->
+<div class="tool">
+    <h2>Percentage Calculator</h2>
+    <p>Calculate percentage of any number.</p>
+
+    <input type="number" id="percent" placeholder="Enter percentage">
+
+    <input type="number" id="number" placeholder="Enter total number">
+
+    <button onclick="calculatePercentage()">Calculate</button>
+
+    <div class="result" id="percentageResult"></div>
+</div>
+
+<!-- WORD COUNTER -->
+<div class="tool">
+    <h2>Word Counter</h2>
+    <p>Count words and characters in your text.</p>
+
+    <textarea id="textInput" rows="5"
+    placeholder="Enter your text here"></textarea>
+
+    <button onclick="countWords()">Count Words</button>
+
+    <div class="result" id="wordResult"></div>
+</div>
+
+</div>
+</div>
+
+<footer>
+    <p>© 2026 Dailytooluse. All Rights Reserved.</p>
+</footer>
+
+<script>
+
+function calculateAge() {
+
+    const birth = document.getElementById("birthDate").value;
+    const result = document.getElementById("ageResult");
+
+    if (!birth) {
+        result.innerText = "Please enter your birth date.";
+        return;
+    }
+
+    const dob = new Date(birth + "T00:00:00");
+    const today = new Date();
+
+    if (dob > today) {
+        result.innerText = "Birth date cannot be in the future.";
+        return;
+    }
+
+    let years = today.getFullYear() - dob.getFullYear();
+    let months = today.getMonth() - dob.getMonth();
+    let days = today.getDate() - dob.getDate();
+
+    if (days < 0) {
+        months--;
+        const previousMonth = new Date(
+            today.getFullYear(),
+            today.getMonth(),
+            0
+        );
+        days += previousMonth.getDate();
+    }
+
+    if (months < 0) {
+        years--;
+        months += 12;
+    }
+
+    result.innerText =
+        years + " Years, " +
+        months + " Months, " +
+        days + " Days";
+}
+
+function calculatePercentage() {
+
+    const percent = parseFloat(
+        document.getElementById("percent").value
+    );
+
+    const number = parseFloat(
+        document.getElementById("number").value
+    );
+
+    const result = document.getElementById("percentageResult");
+
+    if (!Number.isFinite(percent) || !Number.isFinite(number)) {
+        result.innerText = "Please enter valid numbers.";
+        return;
+    }
+
+    result.innerText =
+        percent + "% of " + number + " = " +
+        (percent * number / 100);
+}
+
+function countWords() {
+
+    const text = document.getElementById("textInput").value;
+
+    const words = text.trim() === ""
+        ? 0
+        : text.trim().split(/\s+/).length;
+
+    const characters = text.length;
+
+    document.getElementById("wordResult").innerText =
+        "Words: " + words +
+        " | Characters: " + characters;
+}
+
+</script>
+
+</body>
+</html>
